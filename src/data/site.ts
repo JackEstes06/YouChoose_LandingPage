@@ -205,7 +205,7 @@ export const hero = {
   clarifier:
     "YouChoose is a decision app, not a dating app. You connect with people you already know.",
   proofPoints: [
-    "Five decks, 186 cards",
+    "New ideas every round",
     "One round, about three minutes",
     "Counts shown, names private",
     "Free, with no subscription",
@@ -266,8 +266,8 @@ export const features = [
   },
   {
     icon: "shield",
-    title: "Five decks, two of them city-free",
-    body: "Restaurants, movies, shows, date ideas and activities. The date idea and activity cards name no venue, so they work in any city.",
+    title: "Cards that work in any city",
+    body: "Restaurants, movies, shows, date ideas and activities. The date idea and activity cards name no venue, so you can use them anywhere.",
   },
 ] as const;
 
@@ -275,7 +275,7 @@ export const features = [
 export const strip = {
   audience:
     "Built for the couple, the roommates and the group chat that want a new idea tonight, and want it fast.",
-  label: "Five decks and 186 cards today. These are the cards and the filters you swipe through:",
+  label: "These are the cards and the filters you swipe through:",
 } as const;
 
 /** Marquee chips. Deck names first, then real filter values — the row
@@ -310,7 +310,7 @@ export const comparison = {
       values: [
         "Whoever speaks first",
         "A list someone typed once",
-        "Five decks, ranked by your tastes",
+        "Fresh cards, ranked by your tastes",
       ],
     },
     {
@@ -332,41 +332,6 @@ export const comparison = {
   ],
 } as const;
 
-/** Research section. The professor asked for more content and a clearer
- *  value proposition; this is the evidence under both. Every number here
- *  traces to VL#1 (Oct 2–3), the n=48 survey (Oct 23–27) or the 8-person
- *  group study. The significance caveat in item 3 is deliberate — the
- *  segment split is directional at this sample size (Fisher exact
- *  p = 0.12 and p = 0.22) and the page should not claim more. */
-export const evidence = {
-  heading: "What 48 people told us",
-  lead: "We ran two rounds of research in October 2026. The second round changed the product.",
-  stats: [
-    { value: "48", label: "survey responses" },
-    { value: "3", label: "recorded interviews" },
-    { value: "8", label: "people in the group study" },
-    { value: "186", label: "cards built since" },
-  ],
-  items: [
-    {
-      title: "Our first idea was wrong",
-      body: "We thought the problem was the standoff over who decides. Frustration did not change with how a group decided. So we rebuilt the app around discovery and speed.",
-    },
-    {
-      title: "Couples and groups want different things",
-      body: "Couples asked for distance and price filters. Groups asked to see how many people liked each card. The app now does both. At 48 responses this split is a direction to test, not a proven result.",
-    },
-    {
-      title: "The group chat is the competitor",
-      body: "39% of groups named the group chat as the way they decide today, against 16% of couples. Two separate studies found the same thing.",
-    },
-    {
-      title: "Nobody wants a subscription",
-      body: "Four people out of 48 would pay $20 a year. The app stays free. We are testing discounts from Provo restaurants instead.",
-    },
-  ],
-} as const;
-
 /** Dated roadmap. Sprint dates come from the Winter 2027 project plan.
  *  Dates are stated plainly and are easy to check later, which is the
  *  point: a roadmap nobody can audit is decoration. */
@@ -377,7 +342,7 @@ export const roadmap = {
     {
       when: "January 2027",
       title: "Join with one tap",
-      body: "The second person opens a link and starts to swipe. No account and no install. 25% of the survey asked for this.",
+      body: "The second person opens a link and starts to swipe. No account and no install. This is the most requested change from user testing.",
       state: "next",
     },
     {

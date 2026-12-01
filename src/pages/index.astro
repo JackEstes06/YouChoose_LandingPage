@@ -14,7 +14,6 @@ import {
   strip,
   categories,
   comparison,
-  evidence,
   roadmap,
   faqs,
   signup,
@@ -240,43 +239,6 @@ import {
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════
-         EVIDENCE — what the research found, including the finding that
-         broke the original premise. Stated with its limits: the segment
-         split is directional at n=48, and the page says so.
-         ══════════════════════════════════════════════════════════════ -->
-    <section class="section evidence" id="evidence">
-      <span class="glow evidence-glow"></span>
-      <div class="wrap">
-        <div class="section-head">
-          <h2>{evidence.heading}</h2>
-          <p class="lead">{evidence.lead}</p>
-        </div>
-
-        <ul class="stats">
-          {
-            evidence.stats.map((stat) => (
-              <li class="stat">
-                <span class="stat-value">{stat.value}</span>
-                <span class="stat-label">{stat.label}</span>
-              </li>
-            ))
-          }
-        </ul>
-
-        <ul class="findings">
-          {
-            evidence.items.map((item) => (
-              <li class="finding">
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))
-          }
-        </ul>
       </div>
     </section>
 
@@ -933,107 +895,6 @@ import {
       inset 1px 0 0 rgba(46, 230, 196, 0.28),
       inset -1px 0 0 rgba(46, 230, 196, 0.28),
       inset 0 -1px 0 rgba(46, 230, 196, 0.28);
-  }
-
-  /* ══════════════════════ EVIDENCE ══════════════════════ */
-  .evidence {
-    position: relative;
-    overflow: hidden;
-    background: var(--c-bg-2);
-    border-block: 1px solid var(--c-border);
-  }
-
-  .evidence-glow {
-    width: 560px;
-    height: 560px;
-    background: rgba(46, 230, 196, 0.08);
-    bottom: -280px;
-    left: -160px;
-  }
-
-  .evidence .wrap {
-    position: relative;
-    z-index: 1;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
-  }
-
-  @media (min-width: 760px) {
-    .stats {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-    }
-  }
-
-  .stat {
-    display: grid;
-    gap: 0.3rem;
-    padding: 1.35rem 1.3rem;
-    border: 1px solid var(--c-border);
-    border-radius: var(--radius);
-    background: rgba(17, 23, 54, 0.55);
-  }
-
-  .stat-value {
-    font-size: clamp(2.1rem, 1.5rem + 2vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 1;
-    background: linear-gradient(100deg, var(--c-neon) 0%, var(--c-violet) 115%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
-
-  @supports not (background-clip: text) {
-    .stat-value {
-      color: var(--c-neon);
-      -webkit-text-fill-color: var(--c-neon);
-      background: none;
-    }
-  }
-
-  .stat-label {
-    font-size: 0.85rem;
-    font-weight: 550;
-    color: var(--c-text-muted);
-  }
-
-  .findings {
-    display: grid;
-    gap: 1.15rem;
-  }
-
-  @media (min-width: 820px) {
-    .findings {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.35rem;
-    }
-  }
-
-  .finding {
-    padding: 1.5rem 1.45rem 1.6rem;
-    border: 1px solid var(--c-border);
-    border-left: 3px solid var(--c-violet);
-    border-radius: var(--radius);
-    background: rgba(17, 23, 54, 0.6);
-  }
-
-  .finding h3 {
-    font-size: 1.05rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .finding p {
-    color: var(--c-text-muted);
-    font-size: 0.93rem;
-    line-height: 1.6;
   }
 
   /* ══════════════════════ ROADMAP ══════════════════════ */
