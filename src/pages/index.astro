@@ -6,7 +6,19 @@ import PhoneMockup from '../components/PhoneMockup.astro';
 import SignupForm from '../components/SignupForm.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import FeatureIcon from '../components/FeatureIcon.astro';
-import { site, hero, steps, features, strip, categories, faqs, signup } from '../data/site';
+import {
+  site,
+  hero,
+  steps,
+  features,
+  strip,
+  categories,
+  comparison,
+  evidence,
+  roadmap,
+  faqs,
+  signup,
+} from '../data/site';
 ---
 
 <BaseLayout>
@@ -15,59 +27,83 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
 
   <main>
     <!-- ══════════════════════════════════════════════════════════════
-         HERO — everything essential sits above the fold:
-         headline, one-line benefit, the email CTA, and the visual.
-         Text sits left so the eye starts where English readers start.
+         PITCH BOARD — the first screen is the whole story.
+
+         This page runs behind a live two-minute pitch, so the screen the
+         audience sees on load has to answer, on its own: what is it, who
+         is it for, how does it work, what is the proof, what do I do next.
+         Nothing on this board depends on scrolling. The section is sized
+         to the viewport (`min-height: 100svh` minus the sticky nav) and
+         the device mockup is sized in `vh`, so the board holds its shape
+         from a 1366×768 projector up to a 1920×1080 display.
+
+         Below 900px wide or 700px tall the lock is released and the
+         board scrolls like an ordinary hero — a phone is not a projector.
          ══════════════════════════════════════════════════════════════ -->
-    <section class="hero">
+    <section class="hero" id="pitch">
       <span class="glow hero-glow-a"></span>
       <span class="glow hero-glow-b"></span>
 
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title">
-            Never say <span class="hl">"I don't know, you choose"</span> again
-          </h1>
+      <div class="wrap hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">{hero.eyebrow}</p>
 
-          <p class="lead hero-sub">{hero.subhead}</p>
+            <h1 class="hero-title">
+              {hero.headline}
+              <span class="hl hero-title-accent">{hero.headlineAccent}</span>
+            </h1>
 
-          {/* Answers the misread head-on instead of hoping people scroll
-              far enough to figure it out. */}
-          <p class="hero-clarifier">{hero.clarifier}</p>
+            <p class="lead hero-sub">{hero.subhead}</p>
 
-          <!-- Primary CTA, above the fold, highest-contrast element on the page -->
-          <div class="hero-cta">
-            <SignupForm id="signup-hero" variant="compact" />
+            {/* Answers the misread head-on. Swipe cards plus the word
+                "couples" reads as a dating app to cold visitors, and that
+                was the most common misread in user testing. */}
+            <p class="hero-clarifier">{hero.clarifier}</p>
+
+            {/* The three-step flow, compressed to its labels. On the board
+                it carries the mechanic; the section below carries detail. */}
+            <ol class="flow">
+              {
+                steps.map((step) => (
+                  <li class="flow-step">
+                    <span class="flow-num">{step.number}</span>
+                    <span class="flow-label">{step.title}</span>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <div class="hero-cta">
+              <SignupForm id="signup-hero" variant="compact" />
+            </div>
           </div>
 
-          <ul class="proof">
-            {
-              hero.proofPoints.map((point) => (
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 13l5 5L20 6" />
-                  </svg>
-                  {point}
-                </li>
-              ))
-            }
-          </ul>
-
-          <div class="hero-stores">
-            <StoreBadges compact />
+          <div class="hero-visual">
+            <PhoneMockup />
           </div>
         </div>
 
-        <div class="hero-visual">
-          <PhoneMockup />
-        </div>
+        <!-- Proof rail. Four claims the pitch leans on, each one checkable. -->
+        <ul class="proof">
+          {
+            hero.proofPoints.map((point) => (
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 13l5 5L20 6" />
+                </svg>
+                {point}
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════
-         CATEGORY STRIP — shows breadth in one glance, no reading required
+         CATEGORY STRIP — breadth in one glance, no reading required
          ══════════════════════════════════════════════════════════════ -->
-    <section class="strip" aria-label="Who it's for and what it covers">
+    <section class="strip" aria-label="Who it is for and what it covers">
       <div class="wrap strip-head">
         <p class="strip-audience">
           <span class="strip-dot" aria-hidden="true"></span>
@@ -75,7 +111,6 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
         </p>
         <p class="strip-label">{strip.label}</p>
       </div>
-
 
       {/* Continuous marquee. The list is rendered twice and the track is
           translated exactly one copy's width, so the loop is seamless with
@@ -100,10 +135,10 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     <section class="section" id="how">
       <div class="wrap">
         <div class="section-head">
-          <h2>Three taps from "I'm hungry" to a plan</h2>
+          <h2>Three steps to a plan</h2>
           <p class="lead">
-            No group poll. No pitching ideas one at a time and watching them get
-            shot down. Nobody stuck being the person who has to decide.
+            Each person swipes alone, at their own speed. The app does the
+            comparison and shows the result.
           </p>
         </div>
 
@@ -122,16 +157,19 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════
-         WHY IT WORKS — the differentiators vs. a random picker
+         WHY IT WORKS — differentiators against the real competitor.
+         The survey named it: for groups of three or more, 39% decide in
+         the group chat today. So the section argues against the chat,
+         not against a novelty random picker.
          ══════════════════════════════════════════════════════════════ -->
     <section class="section why" id="why">
       <span class="glow why-glow"></span>
       <div class="wrap">
         <div class="section-head">
-          <h2>A coin flip doesn't know either of you</h2>
+          <h2>What a group chat cannot do</h2>
           <p class="lead">
-            {site.name} only ever suggests things you've <em>both</em> said yes to
-            — and it gets sharper every single time you open it.
+            A group chat keeps no record of what you like. {site.name} keeps
+            every swipe, so each round starts closer to what your group wants.
           </p>
         </div>
 
@@ -154,7 +192,121 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════
-         PRIMARY CONVERSION BLOCK — the CTA you cannot miss
+         COMPARISON — the value proposition in its plainest form.
+         A table, not prose: the reader is comparing three things on the
+         same five criteria, which is exactly what a table is for.
+         ══════════════════════════════════════════════════════════════ -->
+    <section class="section compare" id="compare">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{comparison.heading}</h2>
+          <p class="lead">{comparison.lead}</p>
+        </div>
+
+        {/* The wrapper scrolls on narrow screens, so it is focusable and
+            labelled: a scrollable region that cannot be reached by keyboard
+            is a real barrier, not a theoretical one. */}
+        <div class="compare-scroll" tabindex="0" role="region" aria-label={comparison.heading}>
+          <table class="compare-table">
+            <caption class="sr-only">
+              {site.name} compared with a group chat and a random picker, on
+              five criteria.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Criterion</span></th>
+                {
+                  comparison.columns.map((column, index) => (
+                    <th scope="col" class={index === comparison.columns.length - 1 ? 'is-ours' : ''}>
+                      {column}
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody>
+              {
+                comparison.rows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.label}</th>
+                    {
+                      row.values.map((value, index) => (
+                        <td class={index === row.values.length - 1 ? 'is-ours' : ''}>{value}</td>
+                      ))
+                    }
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         EVIDENCE — what the research found, including the finding that
+         broke the original premise. Stated with its limits: the segment
+         split is directional at n=48, and the page says so.
+         ══════════════════════════════════════════════════════════════ -->
+    <section class="section evidence" id="evidence">
+      <span class="glow evidence-glow"></span>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{evidence.heading}</h2>
+          <p class="lead">{evidence.lead}</p>
+        </div>
+
+        <ul class="stats">
+          {
+            evidence.stats.map((stat) => (
+              <li class="stat">
+                <span class="stat-value">{stat.value}</span>
+                <span class="stat-label">{stat.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <ul class="findings">
+          {
+            evidence.items.map((item) => (
+              <li class="finding">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         ROADMAP — dated, and therefore checkable later. The January
+         item is the one a quarter of the survey asked for.
+         ══════════════════════════════════════════════════════════════ -->
+    <section class="section roadmap" id="roadmap">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{roadmap.heading}</h2>
+          <p class="lead">{roadmap.lead}</p>
+        </div>
+
+        <ol class="phases">
+          {
+            roadmap.phases.map((phase) => (
+              <li class={`phase ${phase.state === 'next' ? 'is-next' : ''}`}>
+                <span class="phase-when">{phase.when}</span>
+                <h3>{phase.title}</h3>
+                <p>{phase.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         PRIMARY CONVERSION BLOCK
          ══════════════════════════════════════════════════════════════ -->
     <section class="section cta" id="signup">
       <div class="wrap">
@@ -163,14 +315,14 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
           <span class="glow cta-glow-b"></span>
 
           <div class="cta-inner">
-            <p class="eyebrow">Early access · opening in waves</p>
+            <p class="eyebrow">Closed test · February 2027 · 15 places</p>
             <h2 class="cta-title">{signup.heading}</h2>
             <p class="lead cta-sub">{signup.subheading}</p>
 
             <SignupForm id="signup-main" variant="full" />
 
             <div class="cta-stores">
-              <p class="cta-stores-label">Launching on both stores</p>
+              <p class="cta-stores-label">Both stores, end of March 2027</p>
               <StoreBadges />
             </div>
           </div>
@@ -186,9 +338,9 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
         <div class="section-head faq-head">
           <h2>Quick answers</h2>
           <p class="lead">
-            Still curious about something? Email
-            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and a
-            real person will reply.
+            Email
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> with
+            anything this misses. A person replies.
           </p>
         </div>
 
@@ -213,15 +365,26 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
 </BaseLayout>
 
 <style>
-  /* ══════════════════════ HERO ══════════════════════ */
+  /* ══════════════════════ PITCH BOARD ══════════════════════ */
   .hero {
     position: relative;
     overflow: hidden;
-    padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(3rem, 7vw, 5.5rem);
+    padding-block: clamp(1.25rem, 3vh, 2.75rem);
     background:
       radial-gradient(90% 60% at 70% -5%, rgba(125, 107, 255, 0.16), transparent 60%),
       radial-gradient(70% 50% at 5% 10%, rgba(46, 230, 196, 0.11), transparent 60%),
       var(--c-bg);
+  }
+
+  /* The viewport lock. 4.3rem is the sticky nav's min-height; subtracting
+     it is what makes "everything visible on load" true rather than nearly
+     true. `svh` rather than `vh` so a mobile URL bar cannot clip the rail. */
+  @media (min-width: 900px) and (min-height: 700px) {
+    .hero {
+      min-height: calc(100svh - 4.3rem);
+      display: grid;
+      align-content: center;
+    }
   }
 
   .hero-glow-a {
@@ -239,69 +402,131 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     left: -140px;
   }
 
-  .hero-grid {
+  .hero-inner {
     position: relative;
     z-index: 1;
     display: grid;
-    gap: clamp(2.25rem, 5vw, 3.5rem);
+    gap: clamp(1.4rem, 3.2vh, 2.4rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
     align-items: center;
   }
 
-  /* Two columns only when there's genuinely room; text-first on mobile. */
+  /* Two columns only when there is genuinely room; text-first on mobile. */
   @media (min-width: 900px) {
     .hero-grid {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       gap: clamp(2rem, 4vw, 4rem);
     }
   }
 
   .hero-copy {
-    max-width: 40rem;
+    max-width: 42rem;
   }
 
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-text-dim);
+    margin-bottom: 0.85rem;
+  }
+
+  /* Height-aware so the board still fits on a 768px-tall projector.
+     The vh term shrinks the headline on short screens, which is where
+     the vertical budget actually runs out. */
   .hero-title {
-    font-size: var(--fs-display);
+    font-size: clamp(2.05rem, 1rem + 2.2vw + 0.8vh, 3.45rem);
     font-weight: 800;
     letter-spacing: -0.035em;
-    margin: 1.15rem 0 0;
+    line-height: 1.06;
+    margin: 0;
+  }
+
+  .hero-title-accent {
+    display: block;
   }
 
   .hero-sub {
-    margin-top: 1.15rem;
-    /* Wider than the old one-sentence version: the subhead now carries the
-       explanation, and a narrower measure pushed the CTA below the fold. */
-    max-width: 37rem;
+    margin-top: clamp(0.85rem, 1.8vh, 1.2rem);
+    max-width: 38rem;
+    font-size: clamp(1rem, 0.93rem + 0.3vw + 0.15vh, 1.22rem);
   }
 
   /* Quiet but deliberate — a rule down the side marks it as an aside,
      so it corrects the misreading without shouting over the subhead. */
   .hero-clarifier {
-    margin-top: 1.05rem;
+    margin-top: clamp(0.8rem, 1.6vh, 1.05rem);
     padding-left: 0.9rem;
     border-left: 2px solid var(--c-neon);
     max-width: 34rem;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     line-height: 1.5;
     font-weight: 550;
     color: var(--c-text-muted);
   }
 
+  /* ---- Compressed three-step flow ---- */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.65rem;
+    margin-top: clamp(1rem, 2.2vh, 1.5rem);
+  }
+
+  .flow-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.42rem 0.85rem 0.42rem 0.5rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .flow-num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--c-on-neon);
+    background: var(--c-neon);
+  }
+
+  .flow-label {
+    font-size: 0.87rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--c-text);
+    white-space: nowrap;
+  }
+
   .hero-cta {
-    margin-top: clamp(1.6rem, 3vw, 2.1rem);
+    margin-top: clamp(1.1rem, 2.4vh, 1.75rem);
     max-width: 32rem;
   }
 
+  /* ---- Proof rail across the foot of the board ---- */
   .proof {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.35rem;
-    margin-top: 1.4rem;
+    gap: 0.55rem 1.5rem;
+    padding-top: clamp(0.9rem, 2vh, 1.4rem);
+    border-top: 1px solid var(--c-border);
   }
 
   .proof li {
     display: inline-flex;
     align-items: center;
-    gap: 0.42rem;
+    gap: 0.45rem;
     font-size: 0.86rem;
     font-weight: 550;
     color: var(--c-text-muted);
@@ -314,29 +539,84 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     flex: none;
   }
 
-  .hero-stores {
-    margin-top: 1.8rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--c-border);
-  }
-
   .hero-visual {
     display: grid;
     place-items: center;
   }
 
+  /* Short-screen compression. A 1366x768 or 1280x720 projector is the
+     common case in a classroom, and at those heights the board's resting
+     layout overruns the viewport by a few tens of pixels. Rather than
+     shrink the headline further (which costs legibility at the back of a
+     room), this tier takes the space out of the vertical rhythm: the
+     gaps, the rail padding and the leading. Measured at 1920x1080,
+     1600x900, 1366x768 and 1280x720 — the proof rail lands inside the
+     viewport at all four. */
+  @media (min-width: 900px) and (max-height: 880px) {
+    .hero {
+      padding-block: 0.9rem;
+    }
+    .hero-inner {
+      gap: 0.95rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title {
+      line-height: 1.02;
+    }
+    .hero-sub {
+      margin-top: 0.62rem;
+      font-size: 0.97rem;
+      line-height: 1.45;
+    }
+    .hero-clarifier {
+      margin-top: 0.62rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .flow {
+      margin-top: 0.72rem;
+    }
+    .flow-step {
+      padding: 0.34rem 0.75rem 0.34rem 0.42rem;
+    }
+    .hero-cta {
+      margin-top: 0.85rem;
+    }
+    .proof {
+      padding-top: 0.7rem;
+      gap: 0.4rem 1.2rem;
+    }
+    .proof li {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (min-width: 900px) and (max-height: 760px) {
+    .hero-sub {
+      font-size: 0.92rem;
+    }
+    .hero-clarifier {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+    .hero-inner {
+      gap: 0.75rem;
+    }
+    .flow-label {
+      font-size: 0.82rem;
+    }
+  }
+
   /* ══════════════════════ CATEGORY STRIP ══════════════════════ */
-  /* The band under the hero answers "is this for me?" first, then
-     "what does it cover?" — the audience line leads, the chips follow. */
   .strip {
     border-block: 1px solid var(--c-border);
     background: var(--c-bg-2);
     padding-block: clamp(1.9rem, 4vw, 2.6rem);
   }
 
-  /* Audience line, then a plain sentence naming what the row below is.
-     Stacked and left-aligned so the label reads as a caption for the
-     categories rather than as a control hint floating off to the side. */
   .strip-head {
     display: grid;
     gap: 0.8rem;
@@ -352,7 +632,7 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     letter-spacing: -0.018em;
     line-height: 1.45;
     color: var(--c-text);
-    max-width: 26rem;
+    max-width: 32rem;
   }
 
   .strip-dot {
@@ -378,10 +658,9 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
   /* ---- Rotating category marquee ---- */
   .marquee {
     --marquee-gap: 0.75rem;
-    --marquee-duration: 42s;
+    --marquee-duration: 48s;
     position: relative;
     overflow: hidden;
-    /* Fade both ends so chips enter and leave rather than being cut off. */
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0,
@@ -416,7 +695,6 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     }
   }
 
-  /* Pause on hover, and on keyboard focus anywhere inside. */
   .marquee:hover .marquee-track,
   .marquee:focus-within .marquee-track {
     animation-play-state: paused;
@@ -445,8 +723,6 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     border-color: rgba(46, 230, 196, 0.45);
   }
 
-  /* No motion: stop the animation and let the row be scrolled by hand
-     so every category is still reachable. */
   @media (prefers-reduced-motion: reduce) {
     .marquee {
       overflow-x: auto;
@@ -461,7 +737,6 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
   .steps {
     display: grid;
     gap: 1.1rem;
-    counter-reset: step;
   }
 
   @media (min-width: 720px) {
@@ -584,6 +859,251 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
     color: var(--c-neon);
   }
 
+  /* ══════════════════════ COMPARISON TABLE ══════════════════════ */
+  /* Horizontal scroll rather than a stacked card list: the whole value of
+     this block is reading across a row, and a stacked version destroys it.
+     The wrapper is focusable so the row can be scrolled by keyboard. */
+  .compare-scroll {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--c-border);
+    background: var(--c-surface);
+  }
+
+  .compare-table {
+    width: 100%;
+    min-width: 46rem;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 1rem 1.15rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    vertical-align: top;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .compare-table thead th {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-text-dim);
+    padding-block: 1.1rem;
+    white-space: nowrap;
+  }
+
+  .compare-table tbody th {
+    font-weight: 650;
+    color: var(--c-text);
+    width: 11rem;
+  }
+
+  .compare-table td {
+    color: var(--c-text-muted);
+  }
+
+  .compare-table tbody tr:last-child th,
+  .compare-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  /* Our column is the one the reader should land on, so it gets the only
+     tinted surface in the table and the accent text treatment. */
+  .compare-table .is-ours {
+    background: rgba(46, 230, 196, 0.07);
+    color: var(--c-text);
+    font-weight: 600;
+    box-shadow: inset 1px 0 0 rgba(46, 230, 196, 0.28), inset -1px 0 0 rgba(46, 230, 196, 0.28);
+  }
+
+  .compare-table thead .is-ours {
+    color: var(--c-neon);
+    box-shadow:
+      inset 1px 0 0 rgba(46, 230, 196, 0.28),
+      inset -1px 0 0 rgba(46, 230, 196, 0.28),
+      inset 0 1px 0 rgba(46, 230, 196, 0.28);
+  }
+
+  .compare-table tbody tr:last-child .is-ours {
+    box-shadow:
+      inset 1px 0 0 rgba(46, 230, 196, 0.28),
+      inset -1px 0 0 rgba(46, 230, 196, 0.28),
+      inset 0 -1px 0 rgba(46, 230, 196, 0.28);
+  }
+
+  /* ══════════════════════ EVIDENCE ══════════════════════ */
+  .evidence {
+    position: relative;
+    overflow: hidden;
+    background: var(--c-bg-2);
+    border-block: 1px solid var(--c-border);
+  }
+
+  .evidence-glow {
+    width: 560px;
+    height: 560px;
+    background: rgba(46, 230, 196, 0.08);
+    bottom: -280px;
+    left: -160px;
+  }
+
+  .evidence .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  @media (min-width: 760px) {
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  .stat {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.35rem 1.3rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    background: rgba(17, 23, 54, 0.55);
+  }
+
+  .stat-value {
+    font-size: clamp(2.1rem, 1.5rem + 2vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    background: linear-gradient(100deg, var(--c-neon) 0%, var(--c-violet) 115%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  @supports not (background-clip: text) {
+    .stat-value {
+      color: var(--c-neon);
+      -webkit-text-fill-color: var(--c-neon);
+      background: none;
+    }
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    font-weight: 550;
+    color: var(--c-text-muted);
+  }
+
+  .findings {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 820px) {
+    .findings {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+  }
+
+  .finding {
+    padding: 1.5rem 1.45rem 1.6rem;
+    border: 1px solid var(--c-border);
+    border-left: 3px solid var(--c-violet);
+    border-radius: var(--radius);
+    background: rgba(17, 23, 54, 0.6);
+  }
+
+  .finding h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .finding p {
+    color: var(--c-text-muted);
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+
+  /* ══════════════════════ ROADMAP ══════════════════════ */
+  .phases {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  @media (min-width: 900px) {
+    .phases {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+  }
+
+  .phase {
+    position: relative;
+    padding: 1.45rem 1.35rem 1.55rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    background: rgba(17, 23, 54, 0.5);
+  }
+
+  /* The marker sits on the top edge and the connecting rule runs through
+     it, so the four cards read as one timeline rather than four tiles. */
+  .phase::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 1.35rem;
+    width: 2.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-border-strong);
+  }
+
+  .phase.is-next {
+    border-color: rgba(46, 230, 196, 0.42);
+    background: rgba(46, 230, 196, 0.06);
+  }
+
+  .phase.is-next::before {
+    background: var(--c-neon);
+  }
+
+  .phase-when {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-text-dim);
+    margin-bottom: 0.7rem;
+  }
+
+  .phase.is-next .phase-when {
+    color: var(--c-neon);
+  }
+
+  .phase h3 {
+    font-size: 1.02rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .phase p {
+    color: var(--c-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
   /* ══════════════════════ CTA ══════════════════════ */
   .cta-card {
     position: relative;
@@ -625,7 +1145,7 @@ import { site, hero, steps, features, strip, categories, faqs, signup } from '..
   }
 
   .cta-sub {
-    max-width: 34rem;
+    max-width: 36rem;
     margin-bottom: clamp(1.6rem, 3vw, 2rem);
   }
 
